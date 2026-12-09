@@ -2,6 +2,7 @@
 date = '2026-11-25T14:15:00+05:30'
 draft = false
 title = 'Homelab Chronicles: Keeping Things Up to Date'
+description = 'How my k3s homelab stays current: a trimmed-down Flux install, Renovate as a CronJob, and konflate to preview the cluster diff of each update PR before merging.'
 author = 'Aswin KM'
 featuredImage = '/images/covers/homelab-chronicles-keeping-things-up-to-date.svg'
 featuredImagePreview = '/images/covers/homelab-chronicles-keeping-things-up-to-date.svg'

@@ -2,6 +2,7 @@
 date = '2026-07-23T17:18:05+05:30'
 draft = false
 title = 'Under the Hood of K8s: What Kubernetes The Hard Way + Vagrant Taught Me About Networking and Control Planes'
+description = 'Building Kubernetes The Hard Way on Vagrant VMs: what bootstrapping etcd, TLS, and pod networking by hand teaches you about how a cluster really works.'
 author = 'Aswin KM'
 featuredImage = '/images/covers/kubernetes-the-hard-way-vagrant.svg'
 featuredImagePreview = '/images/covers/kubernetes-the-hard-way-vagrant.svg'

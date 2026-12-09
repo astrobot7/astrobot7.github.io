@@ -128,3 +128,13 @@
   font-size: 1rem;
   color: inherit;
 }
+
+// Case Studies heading is the page h1 for SEO; keep its old h2 size.
+.archive h1.single-title {
+  font-size: 1.5em;
+}
+
+// Theme right-aligns titles on standalone pages (About); keep them left like the old markdown heading.
+.special .single-title {
+  text-align: left;
+}

@@ -2,6 +2,7 @@
 date = '2026-07-17T19:25:23+05:30'
 draft = false
 title = 'Why I Dumped LocalStack for Floci: Am I just saving a quick buck?'
+description = 'Why I moved from LocalStack to Floci for testing Terraform and AWS SDK code locally, and what the switch costs and saves for an AWS emulator setup.'
 author= 'Aswin KM'
 featuredImage = '/images/covers/localstack-to-floci.svg'
 featuredImagePreview = '/images/covers/localstack-to-floci.svg'

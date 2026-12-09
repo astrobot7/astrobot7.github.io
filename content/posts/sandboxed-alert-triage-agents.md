@@ -2,6 +2,7 @@
 date = '2026-11-15T21:30:00+05:30'
 draft = false
 title = 'Letting an AI Agent Near Production Alerts: Sandboxed Triage and Remediation on Kubernetes'
+description = 'Letting an LLM agent triage production alerts safely: a SigNoz alert drives a sandboxed agent on Kubernetes whose permissions are limited by construction.'
 author = 'Aswin KM'
 featuredImage = '/images/covers/sandboxed-alert-triage-agents.svg'
 featuredImagePreview = '/images/covers/sandboxed-alert-triage-agents.svg'
