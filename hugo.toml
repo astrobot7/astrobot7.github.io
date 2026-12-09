@@ -2,19 +2,24 @@ baseURL = 'https://blog.aswinkm.dev/'
 locale = 'en-us'
 theme = 'loveit'
 enableRobotsTXT = true
+enableGitInfo = true
 title = "Aswin | Cloud Infrastructure Engineer"
 description = "Aswin | Cloud Infrastructure Engineer"
 
 [params]
   defaultTheme = 'dark'
-  # og:image / twitter fallback; post covers are SVG, which social cards ignore
+  # og:image / twitter fallback for pages without their own images (posts set a PNG cover)
   images = ['/images/profile.jpg']
   title = 'aswinkm.dev'
-	description = 'Personal blog of Aswin KM — cloud infrastructure, GCP, and Kubernetes.'
+	description = 'Personal blog of Aswin KM, an infrastructure engineer: hands-on write-ups on Kubernetes, observability, cloud tooling and a self-hosted homelab.'
 
   [params.author]
     name = 'Aswin KM'
     link = 'https://blog.aswinkm.dev/about/'
+
+  # theme default is name = "", which blanks the BlogPosting publisher
+  [params.page.seo.publisher]
+    name = 'Aswin KM'
 
   [params.header.title]
     name = 'aswinkm.dev'
@@ -23,6 +28,7 @@ description = "Aswin | Cloud Infrastructure Engineer"
 
   [params.app]
     title = 'aswinkm.dev'
+    themeColor = '#010409'
 
   [params.home.profile]
     enable = true

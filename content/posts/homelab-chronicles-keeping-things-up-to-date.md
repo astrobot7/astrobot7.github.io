@@ -9,6 +9,10 @@ featuredImagePreview = '/images/covers/homelab-chronicles-keeping-things-up-to-d
 tags = ['kubernetes', 'flux', 'renovate', 'gitops', 'homelab']
 categories = ['Homelab', 'Kubernetes']
 url = '/posts/keeping-things-up-to-date/'
+images = ['/images/covers/homelab-chronicles-keeping-things-up-to-date.png']
+
+[seo]
+  images = ['/images/covers/homelab-chronicles-keeping-things-up-to-date.png']
 +++
 
 A couple of weeks ago I [wrote about](/posts/renovate/) pinning every image in my homelab by digest and running a self-hosted Renovate on Docker Swarm. Since then the homelab has moved to k3s, and the update loop moved with it. Flux deploys from Git, Renovate runs as a CronJob, and [konflate](https://github.com/home-operations/konflate) shows me what each pull request will actually change in the cluster before I approve it.

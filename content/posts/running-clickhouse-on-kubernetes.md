@@ -8,6 +8,10 @@ featuredImage = '/images/covers/running-clickhouse-on-kubernetes.svg'
 featuredImagePreview = '/images/covers/running-clickhouse-on-kubernetes.svg'
 tags = ['kubernetes', 'clickhouse', 'databases']
 categories = ['Kubernetes']
+images = ['/images/covers/running-clickhouse-on-kubernetes.png']
+
+[seo]
+  images = ['/images/covers/running-clickhouse-on-kubernetes.png']
 +++
 Running ClickHouse on Kubernetes manually can quickly become cumbersome: managing StatefulSets, maintaining topology layouts, handling persistent storage mappings, and orchestrating replication coordinators requires significant operational overhead.
 

@@ -2,10 +2,9 @@
 // Custom style (overrides themes/loveit/assets/css/_custom.scss)
 // ==============================
 
-// Stretch the agent-sandbox demo GIF to the full text width.
-// The theme only caps images at max-width: 100%, so a 960px GIF
-// stays narrower than the text column on wide screens.
-.single .content img[data-src$="remediation-demo.gif"] {
+// Stretch demo clips (layouts/_shortcodes/demo-video.html) to the full text width.
+.single .content video.demo-video {
+  display: block;
   width: 100%;
   height: auto;
 }
@@ -134,7 +133,12 @@
   font-size: 1.5em;
 }
 
-// Theme right-aligns titles on standalone pages (About); keep them left like the old markdown heading.
-.special .single-title {
+// Theme right-aligns titles on standalone pages (About) and list pages (Case Studies, Categories); keep them left.
+.special .single-title, .archive .single-title {
   text-align: left;
+}
+
+// Category page title is the page h1 for SEO; keep its old h2 size.
+.category-page h1.category-page-title {
+  font-size: 1.5em;
 }
