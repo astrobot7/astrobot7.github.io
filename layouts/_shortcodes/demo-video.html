@@ -1,0 +1,5 @@
+{{- /* Looping muted demo clip; replaces large GIFs. Usage: {{< demo-video src="/images/x.mp4" alt="..." width="1000" height="614" >}} */ -}}
+<video class="demo-video" src="{{ .Get "src" | relURL }}" width="{{ .Get "width" }}" height="{{ .Get "height" }}"
+       autoplay muted loop playsinline preload="metadata" aria-label="{{ .Get "alt" }}">
+    <a href="{{ .Get "src" | relURL }}">{{ .Get "alt" }}</a>
+</video>

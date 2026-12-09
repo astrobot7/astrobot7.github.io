@@ -8,6 +8,10 @@ featuredImage = '/images/covers/kubernetes-the-hard-way-vagrant.svg'
 featuredImagePreview = '/images/covers/kubernetes-the-hard-way-vagrant.svg'
 tags = ['kubernetes', 'networking', 'vagrant']
 categories = ['Kubernetes']
+images = ['/images/covers/kubernetes-the-hard-way-vagrant.png']
+
+[seo]
+  images = ['/images/covers/kubernetes-the-hard-way-vagrant.png']
 +++
 
 If you’ve worked with cloud-native applications over the last few years, chances are you’ve interacted with Kubernetes. Whether it’s spinning up an Amazon EKS cluster with a single terraform apply, provisioning Google GKE from a console, or running minikube start locally, modern tooling has made running container orchestrators deceptively easy.
@@ -36,20 +40,20 @@ Kelsey’s original guide relies heavily on Google Cloud Platform (GCP) to handl
 
 In this post, I’ll walk you through my journey of adapting Kubernetes The Hard Way to a local Vagrant environment, the architecture I settled on, the critical "Aha!" moments along the way, and—most importantly—the painful edge cases and networking trapdoors that almost drove me crazy.
 
-# Local Hypervisor Setup
+## Local Hypervisor Setup
 
 Before writing a Vagrantfile or downloading Kubernetes binaries, you need a local hypervisor that can comfortably spin up multiple lightweight VMs.While VirtualBox is the default provider for Vagrant, KVM (Kernel-based Virtual Machine) combined with libvirt is the gold standard for running Linux-on-Linux labs. 
 
 Because KVM runs directly inside the Linux kernel, VM overhead is minimal, RAM footprint is reduced, and network throughput between virtual machines is significantly faster.
 
-## Step 1: Verify Hardware Virtualization
+### Step 1: Verify Hardware Virtualization
 First, ensure your CPU supports hardware virtualization extensions (Intel VT-x or AMD-V):  
 ```bash
 grep -E -c '(vmx|svm)' /proc/cpuinfo
 ```
 Note: If this command outputs 0, you need to enable Virtualization Technology (VT-x/AMD-V) in your host machine’s BIOS/UEFI.
 
-## Step 2: Install KVM, QEMU, and Libvirt
+### Step 2: Install KVM, QEMU, and Libvirt
 Install the core virtualization packages and network bridges for your Linux distribution:
 Ubuntu / Debian:
 ```bash
@@ -65,7 +69,7 @@ Next, enable and start the libvirtd service:
 sudo systemctl enable --now libvirtd
 ```
 
-## Step 3: Configure User Permissions
+### Step 3: Configure User Permissions
 By default, running virsh or managing libvirt requires root privileges. Add your local user to the libvirt and kvm groups so Vagrant can manage VMs without needing sudo every time:
 ```bash
 sudo usermod -aG libvirt,kvm $USER
@@ -77,7 +81,7 @@ virsh list --all
 ```
 executes without permission errors.
 
-## Step 4: Install Vagrant & the vagrant-libvirt Provider
+### Step 4: Install Vagrant & the vagrant-libvirt Provider
 > It’s best to download official Vagrant releases directly from HashiCorp rather than distro package managers to ensure compatibility.
 
 Once Vagrant is installed, install the vagrant-libvirt plugin:
@@ -89,7 +93,7 @@ vagrant plugin install vagrant-libvirt
 export VAGRANT_DEFAULT_PROVIDER=libvirt
 ```
 
-## Step 5: Quick Sanity Check
+### Step 5: Quick Sanity Check
 Before jumping into a multi-node Kubernetes cluster, run a quick sanity test to verify Vagrant can pull a libvirt box, spin it up, and SSH into it:
 ```bash
 mkdir ~/vagrant-test && cd ~/vagrant-test
@@ -105,12 +109,12 @@ vagrant destroy -f
 ```
 and you're ready to write the Vagrantfile.
 
-# Designing the Cluster Infrastructure with Vagrant
+## Designing the Cluster Infrastructure with Vagrant
 With KVM/libvirt operational, the next step is defining our cluster topology.
 
 In cloud setups, provisioning scripts usually run curl commands inside each VM to fetch Kubernetes binaries and static configuration files. However, downloading heavy binaries across three virtual machines every time you re-provision is slow and prone to network timeouts.
 
-## The Host-Staging Pattern
+### The Host-Staging Pattern
 To keep local iterations lightning fast, my setup in [astrobot7/k8s-the-hardway](https://github.com/astrobot7/k8s-the-hardway) uses a host-side pre-staging strategy:
 
 Download all required binaries (etcd, kube-apiserver, containerd, CNI plugins, etc.) once onto the host machine into a ./downloads folder.
@@ -121,7 +125,7 @@ Use Vagrant's file provisioner to inject these pre-computed assets directly into
 
 Use shell inline provisioners to move binaries into /usr/local/bin, write /etc/hosts entries, configure systemd units, and launch services.
 
-## Cluster Topology & IP Assignment
+### Cluster Topology & IP Assignment
 The cluster uses a 1 control plane server + 2 worker nodes architecture attached to a dedicated private network (10.200.0.0/24):
 
 | Node Name | Role | IP Address | RAM | vCPUs | Key Components |
@@ -132,7 +136,7 @@ The cluster uses a 1 control plane server + 2 worker nodes architecture attached
 
 The complete vagrant file is available in the [repository](https://github.com/astrobot7/k8s-the-hardway/blob/main/vagrant/Vagrantfile)
 
-# Automating the Lifecycle: Staging and Smoke Testing
+## Automating the Lifecycle: Staging and Smoke Testing
 
 While the Vagrantfile handles VM creation and service orchestration, managing host-side assets and verifying cluster health manually can quickly become tedious. To make the entire process repeatable, two shell scripts serve as the primary workflow entry points: setup.sh and smoke-test.sh.
 
@@ -162,7 +166,7 @@ While the Vagrantfile handles VM creation and service orchestration, managing ho
              7. Deploys Test Pods & Verifies Logs
              8. Tests Node-to-Node Pod Networking
 ```
-## Phase 1: End-to-End Cluster Provisioning with setup.sh
+### Phase 1: End-to-End Cluster Provisioning with setup.sh
 
 Instead of making you manually generate certificates, download multi-megabyte binaries, and manually trigger vagrant up, running setup.sh handles the entire bootstrapping process from a single command:
 
@@ -181,7 +185,7 @@ To get a full Kubernetes cluster built entirely from source on your local machin
 ./setup.sh
 ```
 
-## Validating Cluster Health with smoke-test.sh
+### Validating Cluster Health with smoke-test.sh
 
 Once setup.sh finishes bringing up the VMs and systemd services are running, running smoke-test.sh executes a series of automated end-to-end checks against the live cluster:
 1. Secret Encryption at Rest Verification
@@ -255,14 +259,14 @@ ETag: "6a57af42-380"
 Accept-Ranges: bytes
 ```
 
-## Cleanup
+### Cleanup
 To cleanup the entire setup just run the following
 ```bash
 cd vagrant
 vagrant destroy -f
 ```
 
-# Lessons Learned & Key Takeaways
+## Lessons Learned & Key Takeaways
 
 Running through Kubernetes The Hard Way—especially adapted to run locally on Vagrant—demystifies the abstractions that tools like kubeadm, minikube, and managed cloud offerings (EKS/GKE) provide.
 
@@ -284,7 +288,7 @@ Every component in Kubernetes—from kubelet reporting node status, to kube-prox
 
 Service IPs (10.32.0.0/24) don't actually exist on physical network interfaces or virtual network adapters. They are virtual IP address rules managed by kube-proxy via iptables or IPVS kernel parameters. Meanwhile, Pod-to-Pod cross-node traffic depends on the br-netfilter kernel module (net.bridge.bridge-nf-call-iptables = 1) to route bridged traffic through netfilter rules correctly.
 
-# Conclusion & Wrap Up
+## Conclusion & Wrap Up
 
 Building a bare-metal Kubernetes cluster on local VMs using Vagrant, libvirt, and KVM was one of the most rewarding engineering exercises I've completed. It transforms Kubernetes from a "black box" into a set of understandable, debuggable Linux processes.
 

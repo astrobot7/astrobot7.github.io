@@ -9,6 +9,10 @@ featuredImagePreview = '/images/covers/renovate-on-docker-swarm.svg'
 tags = ['docker-swarm', 'renovate', 'homelab']
 categories = ['Homelab']
 url = '/posts/renovate/'
+images = ['/images/covers/renovate-on-docker-swarm.png']
+
+[seo]
+  images = ['/images/covers/renovate-on-docker-swarm.png']
 +++
 
 My homelab runs on a small Docker Swarm: a few ARM single-board computers and an x86 box spread across two locations, joined over Tailscale. Every stack lives in a single Git repository, and Portainer's GitOps sync deploys whatever lands on `main`. It is a setup I am genuinely happy with, except for one line that kept showing up in almost every stack file:
