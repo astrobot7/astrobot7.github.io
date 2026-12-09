@@ -2,6 +2,7 @@
 date = '2026-09-20T22:18:23+05:30'
 draft = false
 title = 'Running Clickhouse on Kubernetes: From Zero to a Replicated Production-Ready Cluster'
+description = 'A hands-on guide to running ClickHouse on Kubernetes with the Altinity operator, from a local multi-node cluster to a persistent, replicated setup.'
 author = 'Aswin KM'
 featuredImage = '/images/covers/running-clickhouse-on-kubernetes.svg'
 featuredImagePreview = '/images/covers/running-clickhouse-on-kubernetes.svg'

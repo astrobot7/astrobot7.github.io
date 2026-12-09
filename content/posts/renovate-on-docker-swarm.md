@@ -2,6 +2,7 @@
 date = '2026-11-10T01:45:00+05:30'
 draft = false
 title = 'Killing :latest in My Homelab: Digest-Pinned Images and a Self-Hosted Renovate on Docker Swarm'
+description = 'Replacing :latest tags with digest-pinned images across a Docker Swarm homelab, and running a self-hosted Renovate to keep forty images updated safely.'
 author = 'Aswin KM'
 featuredImage = '/images/covers/renovate-on-docker-swarm.svg'
 featuredImagePreview = '/images/covers/renovate-on-docker-swarm.svg'

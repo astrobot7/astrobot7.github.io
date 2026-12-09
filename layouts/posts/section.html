@@ -5,7 +5,7 @@
 
 {{- define "content" -}}
     <div class="page archive">
-        <h2 class="single-title animate__animated animate__pulse animate__faster">{{ .Title | default (T .Section) }}</h2>
+        <h1 class="single-title animate__animated animate__pulse animate__faster">{{ .Title | default (T .Section) }}</h1>
         {{- with .Content -}}
             <div class="content category-intro">{{ . }}</div>
         {{- end -}}

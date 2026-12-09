@@ -2,6 +2,7 @@
 date = '2026-06-15T18:35:44+05:30'
 draft = false
 title = 'Scaling Metrics Past the Limits of Prometheus Federation with Mimir'
+description = 'Why we replaced federated Prometheus with Grafana Mimir across many Kubernetes clusters, kept historical metrics, and cut storage costs in the process.'
 author = 'Aswin KM'
 featuredImage = '/images/covers/mimir-migration.svg'
 featuredImagePreview = '/images/covers/mimir-migration.svg'

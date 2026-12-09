@@ -1,8 +1,7 @@
 ---
-title: ""
+title: "About Me"
 description: "Infrastructure engineer with 9 years of experience in GCP and Kubernetes."
 ---
-# About Me
 
 Hi, I'm Aswin. I build and run the platforms other engineers deploy to: Kubernetes clusters, cloud infrastructure, and the automation that keeps both boring in the best way. I've done this for nine years. These days I work at [SigNoz](https://signoz.io) from Kochi, Kerala. Before that I spent most of my career at Truecaller in Stockholm.
 
